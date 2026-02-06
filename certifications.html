@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | Akshay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #020810;
+            --card-dark: #0d1117;
+            --accent-cyan: #00d2ff;
+            --accent-blue: #3a86ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Nav Bar */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%; position: fixed; width: 100%; z-index: 1000;
+            background: rgba(2, 8, 16, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-size: 1.5rem; font-weight: 900; }
+        .logo span { color: var(--accent-cyan); }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { text-decoration: none; color: white; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+
+        .container {
+            padding: 150px 8% 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .header { text-align: center; margin-bottom: 60px; }
+        .header h2 { font-size: 3rem; font-weight: 900; letter-spacing: 1px; }
+        .header h2 span { color: var(--accent-cyan); }
+
+        /* The Grid */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* Card Design */
+        .cert-box {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s ease;
+            position: relative;
+        }
+
+        .cert-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Icon Styling */
+        .cert-box i {
+            font-size: 3rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .cert-box h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cert-box p {
+            color: var(--accent-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Akshay<span>.</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="certifications.html" class="active">Certifications</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h2>Professional <span>Certifications</span></h2>
+        </div>
+
+        <div class="cert-grid">
+            
+            <div class="cert-box">
+                <i class="fab fa-python"></i>
+                <h3>Python</h3>
+                <p>Infosys Springboard</p>
+            </div>
+
+            <div class="cert-box">
+                <i class="fas fa-brain"></i>
+                <h3>Data Science</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
+
+            <div class="cert-box">
+                <i class="fab fa-aws"></i>
+                <h3>AWS Cloud Essentials</h3>
+                <p>Amazon Web Services</p>
+            </div>
+
+            <div class="cert-box">
+                <i class="fas fa-robot"></i>
+                <h3>Prompt Engineering</h3>
+                <p>Cognitive Class AI</p>
+            </div>
+
+            <div class="cert-box">
+                <i class="fab fa-java"></i>
+                <h3>Java Programming</h3>
+                <p>Udemy</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Akshay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --accent-cyan: #00d2ff; 
+            --accent-blue: #3a86ff;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --grad-cyan: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%; position: fixed; width: 100%; z-index: 1000;
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.1);
+        }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 3px; }
+        .logo span { color: var(--accent-cyan); }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { text-decoration: none; color: white; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+
+        /* --- CONTACT SECTION --- */
+        .contact-container {
+            padding: 180px 8% 100px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+        }
+        .header h2 span { color: var(--accent-cyan); }
+        .header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+
+        /* --- GRID --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            perspective: 1200px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 280px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-radius: 4px;
+            
+            /* UPDATED: Initial transparent border to prevent shifting */
+            border: 4px solid transparent;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* NEW: Show thick line when cursor (kaser) is over the card */
+        .flip-card:hover .card-front, 
+        .flip-card:hover .card-back {
+            border: 4px solid var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Front Side */
+        .card-front {
+            background-color: var(--card-bg);
+        }
+
+        .card-front i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-cyan);
+        }
+
+        .card-front h3 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        /* TRIGGER LINK */
+        .show-info {
+            color: var(--accent-cyan);
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .show-info:hover { text-decoration: underline; }
+
+        /* Back Side */
+        .card-back {
+            background: var(--grad-cyan);
+            color: #000;
+            transform: rotateY(180deg);
+        }
+
+        .card-back p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            word-break: break-all;
+        }
+
+        .btn-click {
+            padding: 10px 20px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AKSHAY<span>_</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="contact-container">
+        <div class="header">
+            <h2>GET_IN_<span>TOUCH</span></h2>
+            <p>Available for data-driven collaborations and opportunities.</p>
+        </div>
+
+        <div class="contact-grid">
+            
+            <div class="flip-card">
+                <div class="flip-card-inner" id="c1">
+                    <div class="card-front">
+                        <i class="fas fa-envelope"></i>
+                        <h3>EMAIL</h3>
+                        <div class="show-info" onclick="triggerFlip('c1')">Show Details</div>
+                    </div>
+                    <div class="card-back">
+                        <p>venkataakshay92@gmail.com</p>
+                        <a href="mailto:venkataakshay92@gmail.com" class="btn-click">Send Mail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner" id="c2">
+                    <div class="card-front">
+                        <i class="fas fa-phone"></i>
+                        <h3>PHONE</h3>
+                        <div class="show-info" onclick="triggerFlip('c2')">Show Details</div>
+                    </div>
+                    <div class="card-back">
+                        <p>+91 9347981867</p>
+                        <a href="tel:+919347981867" class="btn-click">Call Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner" id="c3">
+                    <div class="card-front">
+                        <i class="fab fa-linkedin-in"></i>
+                        <h3>LINKEDIN</h3>
+                        <div class="show-info" onclick="triggerFlip('c3')">Show Details</div>
+                    </div>
+                    <div class="card-back">
+                        <p>Professional Profile</p>
+                        <a href="https://www.linkedin.com/in/cherukuri-venkata-akshay-823865229/" target="_blank" class="btn-click">Open Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner" id="c4">
+                    <div class="card-front">
+                        <i class="fab fa-github"></i>
+                        <h3>GITHUB</h3>
+                        <div class="show-info" onclick="triggerFlip('c4')">Show Details</div>
+                    </div>
+                    <div class="card-back">
+                        <p>My Repositories</p>
+                        <a href="https://github.com/venkata1258" target="_blank" class="btn-click">View Code</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 CHERUKURI VENKATA AKSHAY | DESIGNED FOR IMPACT
+    </footer>
+
+    <script>
+        function triggerFlip(id) {
+            const card = document.getElementById(id);
+            card.classList.add('is-flipped');
+            
+            // Flip back automatically after 3 seconds
+            setTimeout(() => {
+                card.classList.remove('is-flipped');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
